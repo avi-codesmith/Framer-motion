@@ -8,7 +8,6 @@ export default function Challenges() {
   const { challenges } = useContext(ChallengesContext);
   const [selectedType, setSelectedType] = useState("active");
   const [expanded, setExpanded] = useState(null);
-  const [rotate, setRotate] = useState(false);
 
   function handleSelectType(newType) {
     setSelectedType(newType);
@@ -17,11 +16,8 @@ export default function Challenges() {
   function handleViewDetails(id) {
     setExpanded((prevId) => {
       if (prevId === id) {
-        setRotate(false);
         return null;
       }
-      setRotate(true);
-
       return id;
     });
   }
@@ -51,7 +47,6 @@ export default function Challenges() {
                 challenge={challenge}
                 onViewDetails={() => handleViewDetails(challenge.id)}
                 isExpanded={expanded === challenge.id}
-                rotate={rotate}
               />
             ))}
           </ol>

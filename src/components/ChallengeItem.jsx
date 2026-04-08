@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 import { useContext } from "react";
 
 import { ChallengesContext } from "../store/challenges-context.jsx";
@@ -6,7 +8,6 @@ export default function ChallengeItem({
   challenge,
   onViewDetails,
   isExpanded,
-  rotate,
 }) {
   const { updateChallengeStatus } = useContext(ChallengesContext);
 
@@ -28,7 +29,7 @@ export default function ChallengeItem({
   }
 
   return (
-    <li>
+    <motion.li layout>
       <article className="challenge-item">
         <header>
           <img {...challenge.image} />
@@ -43,23 +44,16 @@ export default function ChallengeItem({
             </p>
           </div>
         </header>
-        <div
-          // className="challenge-item-details"
-          className={`challenge-item-details ${rotate ? "expanded" : ""}`}
-        >
+        <div className="challenge-item-details">
           <p>
             <button onClick={onViewDetails}>
               View Details{" "}
-              <span
+              <motion.span
+                animate={{ rotate: isExpanded ? 180 : 0 }}
                 className="challenge-item-details-icon"
-                // className={
-                //   rotate
-                //     ? "challenge-item-details-icon rotate"
-                //     : "challenge-item-details-icon"
-                // }
               >
                 &#9650;
-              </span>
+              </motion.span>
             </button>
           </p>
 
@@ -72,6 +66,6 @@ export default function ChallengeItem({
           )}
         </div>
       </article>
-    </li>
+    </motion.li>
   );
 }
